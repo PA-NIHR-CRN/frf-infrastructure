@@ -15,6 +15,17 @@ resource "aws_cloudwatch_metric_alarm" "cpu_utilization_too_high" {
   dimensions = {
     DBInstanceIdentifier = var.cluster_instances[count.index]
   }
+
+  lifecycle {
+    ignore_changes = [
+      threshold,
+      actions_enabled,
+      alarm_actions,
+      ok_actions,
+      insufficient_data_actions,
+    ]
+  }
+  
   tags = {
     Name        = "${var.account}-cloudwatch-${var.env}-${var.app}-rds-aurora-cpu-utilization-${count.index}"
     Environment = var.env
